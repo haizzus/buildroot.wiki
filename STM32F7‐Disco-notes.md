@@ -41,3 +41,4 @@ Inside gdb
 
 this is where u-boot is flashed
 `flash write_image erase ${OUTPUT_DIR}/images/u-boot.bin 0x08000000`
+`0x08000000` is the start of Flash on AXIM interface
