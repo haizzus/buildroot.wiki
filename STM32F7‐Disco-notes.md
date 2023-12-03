@@ -24,7 +24,7 @@ sudo dd if=output/images/sdcard.img of=/dev/sdc
 
 OpenOCD
 ```
-cd output/build/host-openocd-0.12.0/tck
+cd output/build/host-openocd-0.12.0/tcl
 ../src/openocd -f board/stm32f7discovery.cfg -c "init" -c "reset init"
 ```
 Gdb
