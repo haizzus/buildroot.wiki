@@ -1,14 +1,15 @@
-### Environment:
+## Environment:
 - Ubuntu 22.04
 - buildroot 2023.8 (d8ce1deff96c48a5d5dacf0ab82d9bce92c8cc6c)
 
-### SD Card build + Uboot:
+## SD Card build + Uboot:
 
-Build
+### Build
 ```
 make stm32f769_disco_sd_defconfig
 make
 ```
+### Deploy
 Flash uboot, where `output` is the default artifacts folder
 
 ```
@@ -18,4 +19,18 @@ Flash uboot, where `output` is the default artifacts folder
 Write to SD, where `sdc` is the sdcard drive
 ```
 sudo dd if=output/images/sdcard.img of=/dev/sdc
+```
+## Debug
+
+OpenOCD
+```
+cd output/build/host-openocd-0.12.0/tck
+../src/openocd -f board/stm32f7discovery.cfg -c "init" -c "reset init"
+```
+Gdb
+```
+gdb-multiarch vmlinux
+```
+Inside gdb
+```
 ```
