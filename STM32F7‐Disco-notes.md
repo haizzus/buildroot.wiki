@@ -38,3 +38,6 @@ Inside gdb
 (gdb) break <....>
 (gdb) c
 ```
+
+this is where u-boot is flashed
+`flash write_image erase ${OUTPUT_DIR}/images/u-boot.bin 0x08000000`
