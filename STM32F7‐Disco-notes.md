@@ -40,5 +40,14 @@ Inside gdb
 ```
 
 this is where u-boot is flashed
+
 `flash write_image erase ${OUTPUT_DIR}/images/u-boot.bin 0x08000000`
+
 `0x08000000` is the start of Flash on AXIM interface
+Memory defined in dts (16MB SRAM)
+```
+        memory@c0000000 {
+                device_type = "memory";
+                reg = <0xC0000000 0x1000000>;
+        };
+```
